@@ -9,7 +9,7 @@ SRCS= src/push_swap.c \
 		src/stack/append_node.c src/stack/assign_indices.c \
 		src/stack/free_stack.c src/stack/has_duplicate.c \
 		src/ops/op_push.c src/ops/op_swap.c src/ops/op_rotate.c src/ops/op_rev_rotate.c \
-		src/utils/disorder.c \
+		src/utils/disorder.c src/utils/bench.c \
 
 OBJS= $(SRCS:.c=.o)
 

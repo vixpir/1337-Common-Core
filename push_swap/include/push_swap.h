@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 23:29:30 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/25 18:48:41 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/11/28 22:18:49 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,7 @@ void	free_stack(t_stack *stack);
 
 // Utils
 double	compute_disorder(t_stack *a);
+void	print_bench(t_ps *ps);
 
 // Core Engines
 void	do_push(t_stack *src, t_stack *dst);
