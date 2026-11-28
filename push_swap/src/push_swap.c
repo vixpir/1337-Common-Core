@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 22:09:13 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/26 01:08:48 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/11/28 22:21:21 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,11 @@ int	main(int argc, char **argv)
 	}
 	assign_indices(&ps.a);
 	ps.bench.disorder = compute_disorder(&ps.a);
-	printf("strategy=%d bench=%d disorder=%.2f\n",
-		ps.cfg.strategy, ps.cfg.bench, ps.bench.disorder);
+	pb(&ps);
+	sa(&ps);
+	ra(&ps);
+	pa(&ps);
+	print_bench(&ps);
 	free_stack(&ps.a);
 	free_stack(&ps.b);
 	return (0);
