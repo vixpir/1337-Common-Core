@@ -6,10 +6,11 @@ LIBFT= $(LIBFT_DIR)/libft.a
 
 SRCS= src/push_swap.c \
 		src/parse/parse_flag.c src/parse/parse_args.c src/parse/parse_int.c \
-		src/stack/append_node.c src/stack/assign_indices.c is_sorted.c\
+		src/stack/append_node.c src/stack/assign_indices.c src/stack/is_sorted.c\
 		src/stack/free_stack.c src/stack/has_duplicate.c \
 		src/ops/op_push.c src/ops/op_swap.c src/ops/op_rotate.c src/ops/op_rev_rotate.c \
 		src/utils/disorder.c src/utils/bench.c \
+		src/algo/sort_simple.c \
 
 OBJS= $(SRCS:.c=.o)
 
