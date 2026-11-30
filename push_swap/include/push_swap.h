@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 23:29:30 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/29 17:03:46 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/11/30 22:15:58 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ typedef struct s_ps
 // Algorithm
 void	sort_3(t_ps *ps);
 void	sort_simple(t_ps *ps);
+void	sort_medium(t_ps *ps);
 
 // Parsing & Setup
 int		parse_int(const char *str, int *out);
