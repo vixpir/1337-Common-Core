@@ -6,11 +6,21 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 22:09:13 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/28 22:21:21 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/11/29 17:19:58 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
+
+static void	run_sort(t_ps *ps)
+{
+	if (ps->a.size <= 1 || is_sorted(&ps->a))
+		return ;
+	if (ps->a.size <= 5 || ps->cfg.strategy == STRAT_SIMPLE)
+		sort_simple(ps);
+	else if (ps->cfg.strategy == STRAT_ADAPTIVE && ps->bench.disorder < 0.2)
+		sort_simple(ps);
+}
 
 int	main(int argc, char **argv)
 {
@@ -22,15 +32,12 @@ int	main(int argc, char **argv)
 	if (!parse_args(argc, argv, &ps.a, &ps.cfg))
 	{
 		free_stack(&ps.a);
-		write(2, "Error\n", 6);
+		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
 	assign_indices(&ps.a);
 	ps.bench.disorder = compute_disorder(&ps.a);
-	pb(&ps);
-	sa(&ps);
-	ra(&ps);
-	pa(&ps);
+	run_sort(&ps);
 	print_bench(&ps);
 	free_stack(&ps.a);
 	free_stack(&ps.b);
