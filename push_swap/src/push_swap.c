@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 22:09:13 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/02 18:24:18 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/02 18:50:05 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,17 @@ static void	run_sort(t_ps *ps)
 {
 	if (ps->a.size <= 1 || is_sorted(&ps->a))
 		return ;
-	if (ps->a.size <= 5 || ps->cfg.strategy == STRAT_SIMPLE)
+	if (ps->cfg.strategy == STRAT_SIMPLE)
 		sort_simple(ps);
 	else if (ps->cfg.strategy == STRAT_MEDIUM)
 		sort_medium(ps);
 	else if (ps->cfg.strategy == STRAT_COMPLEX)
 		sort_complex(ps);
-	else if (ps->cfg.strategy == STRAT_ADAPTIVE && ps->bench.disorder < 0.2)
+	else if (ps->bench.disorder < 0.2)
 		sort_simple(ps);
-	else if (ps->cfg.strategy == STRAT_ADAPTIVE && ps->bench.disorder < 0.5 && ps->bench.disorder >= 0.2)
+	else if (ps->bench.disorder < 0.5)
 		sort_medium(ps);
-	else if (ps->cfg.strategy == STRAT_ADAPTIVE && ps->bench.disorder > 0.5)
+	else
 		sort_complex(ps);
 }
 
