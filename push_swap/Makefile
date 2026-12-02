@@ -10,7 +10,7 @@ SRCS= src/push_swap.c \
 		src/stack/free_stack.c src/stack/has_duplicate.c \
 		src/ops/op_push.c src/ops/op_swap.c src/ops/op_rotate.c src/ops/op_rev_rotate.c \
 		src/utils/disorder.c src/utils/bench.c \
-		src/algo/sort_simple.c src/algo/sort_medium.c \
+		src/algo/sort_simple.c src/algo/sort_medium.c src/algo/sort_complex.c \
 
 OBJS= $(SRCS:.c=.o)
 
