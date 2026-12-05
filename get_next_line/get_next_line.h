@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:14:19 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/03 21:48:31 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:49:16 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,9 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+
+// Function prototypes
+char	*get_next_line(int fd);
 
 // Utility function prototypes
 char	*ft_strchr(const char *s, int c);
