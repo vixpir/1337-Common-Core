@@ -6,29 +6,25 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 10:59:57 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/05 16:08:58 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/05 22:11:14 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*read_to_stash(int fd, char *stash)
+static char	*read_to_stash(int fd, char *stash, size_t buf_size)
 {
-	char		*buf;
-	ssize_t		bytes;
+	char	*buf;
+	ssize_t	bytes;
 
-	buf = malloc((size_t)BUFFER_SIZE + 1);
+	buf = malloc(buf_size + 1);
 	if (!buf)
 		return (free(stash), NULL);
 	while (!ft_strchr(stash, '\n'))
 	{
-		bytes = read(fd, buf, BUFFER_SIZE);
+		bytes = read(fd, buf, buf_size);
 		if (bytes == -1)
-		{
-			free(buf);
-			free(stash);
-			return (NULL);
-		}
+			return (free(buf), free(stash), NULL);
 		if (bytes == 0)
 			break ;
 		buf[bytes] = '\0';
@@ -36,8 +32,7 @@ static char	*read_to_stash(int fd, char *stash)
 		if (!stash)
 			break ;
 	}
-	free(buf);
-	return (stash);
+	return (free(buf), stash);
 }
 
 static char	*extract_line(char *stash)
@@ -97,7 +92,7 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	stash = read_to_stash(fd, stash);
+	stash = read_to_stash(fd, stash, BUFFER_SIZE);
 	if (!stash)
 		return (NULL);
 	line = extract_line(stash);
