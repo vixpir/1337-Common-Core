@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 10:59:57 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/05 22:11:14 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/06 19:34:02 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,6 @@ static char	*extract_line(char *stash)
 	size_t	i;
 	size_t	j;
 
-	if (!stash || !stash[0])
-		return (NULL);
 	i = 0;
 	while (stash[i] != '\0' && stash[i] != '\n')
 		i++;
@@ -92,6 +90,12 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
+	if (read(fd, 0, 0) < 0)
+	{
+		free(stash);
+		stash = NULL;
+		return (NULL);
+	}
 	stash = read_to_stash(fd, stash, BUFFER_SIZE);
 	if (!stash)
 		return (NULL);
