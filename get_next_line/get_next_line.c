@@ -6,23 +6,23 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 10:59:57 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/06 19:34:02 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/07 10:45:42 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*read_to_stash(int fd, char *stash, size_t buf_size)
+static char	*read_to_stash(int fd, char *stash)
 {
 	char	*buf;
 	ssize_t	bytes;
 
-	buf = malloc(buf_size + 1);
+	buf = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buf)
 		return (free(stash), NULL);
 	while (!ft_strchr(stash, '\n'))
 	{
-		bytes = read(fd, buf, buf_size);
+		bytes = read(fd, buf, BUFFER_SIZE);
 		if (bytes == -1)
 			return (free(buf), free(stash), NULL);
 		if (bytes == 0)
@@ -90,13 +90,7 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	if (read(fd, 0, 0) < 0)
-	{
-		free(stash);
-		stash = NULL;
-		return (NULL);
-	}
-	stash = read_to_stash(fd, stash, BUFFER_SIZE);
+	stash = read_to_stash(fd, stash);
 	if (!stash)
 		return (NULL);
 	line = extract_line(stash);
