@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 10:59:57 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/07 10:45:42 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/07 21:05:36 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@ static char	*read_to_stash(int fd, char *stash)
 	buf = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buf)
 		return (free(stash), NULL);
-	while (!ft_strchr(stash, '\n'))
+	bytes = 1;
+	while (bytes > 0 || !ft_strchr(stash, '\n'))
 	{
 		bytes = read(fd, buf, BUFFER_SIZE);
 		if (bytes == -1)
@@ -65,8 +66,6 @@ static char	*trim_stash(char *stash)
 	size_t	i;
 	size_t	j;
 
-	if (!stash)
-		return (NULL);
 	i = 0;
 	while (stash[i] != '\0' && stash[i] != '\n')
 		i++;
