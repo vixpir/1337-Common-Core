@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:35:11 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/08 19:15:49 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/08 21:24:33 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # endif
 
 # ifndef FD_MAX
-#  define FD_MAX 1024
+#  define FD_MAX 1048576
 # endif
 
 # include <stdlib.h>
