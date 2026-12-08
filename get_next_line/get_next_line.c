@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 10:59:57 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/07 21:05:36 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/08 18:07:03 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static char	*read_to_stash(int fd, char *stash)
 	if (!buf)
 		return (free(stash), NULL);
 	bytes = 1;
-	while (bytes > 0 || !ft_strchr(stash, '\n'))
+	while (bytes > 0)
 	{
 		bytes = read(fd, buf, BUFFER_SIZE);
 		if (bytes == -1)
@@ -30,7 +30,7 @@ static char	*read_to_stash(int fd, char *stash)
 			break ;
 		buf[bytes] = '\0';
 		stash = ft_strjoin_free(stash, buf);
-		if (!stash)
+		if (!stash || ft_strchr(stash, '\n'))
 			break ;
 	}
 	return (free(buf), stash);
