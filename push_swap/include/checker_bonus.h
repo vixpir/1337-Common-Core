@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:17:29 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/11 20:58:19 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/11 21:28:48 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # endif
 
 // exec functions
-int	exec_op(char *line, t_stack *a, t_stack *b);
+int		exec_op(char *line, t_stack *a, t_stack *b);
 
 // gnl functions
 char	*get_next_line(int fd);
