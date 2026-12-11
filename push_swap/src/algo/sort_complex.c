@@ -6,60 +6,48 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:06:38 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/02 18:40:46 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/10 17:46:52 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-static int	get_biggest(t_ps *ps, long div)
+static void	push_digit(t_ps *ps, int n)
 {
-	t_node	*node;
-	int		big_num;
-
-	node = ps->a.top;
-	big_num = 0;
-	while (node)
-	{
-		if ((node->index / div) % 10 > big_num)
-			big_num = (node->index / div) % 10;
-		node = node->next;
-	}
-	return (big_num);
-}
-
-static void	push_digit(t_ps *ps, long div, int digit)
-{
+	int	i;
+	int	j;
 	int	size;
 
-	size = ps->a.size;
-	while (size-- > 0)
+	i = 0;
+	while (i < n)
 	{
-		if (((ps->a.top->index / div) % 10) == digit)
-			pb(ps);
-		else
-			ra(ps);
+		j = 0;
+		size = ps->a.size;
+		while (j < size)
+		{
+			if ((ps->a.top->index >> i & 1) == 0)
+				pb(ps);
+			else
+				ra(ps);
+			j++;
+		}
+		while (ps->b.size)
+			pa(ps);
+		i++;
 	}
 }
 
 void	sort_complex(t_ps *ps)
 {
-	long	div;
-	int		digit;
-	int		max_num;
+	int	i;
+	int	n;
 
-	div = 1;
-	while (div <= ps->a.size - 1)
+	i = 0;
+	n = ps->a.size - 1;
+	while (n)
 	{
-		digit = 0;
-		max_num = get_biggest(ps, div);
-		while (digit < max_num)
-		{
-			push_digit(ps, div, digit);
-			digit++;
-		}
-		while (ps->b.size > 0)
-			pa(ps);
-		div *= 10;
+		n = n >> 1;
+		i++;
 	}
+	push_digit(ps, i);
 }

@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:51:19 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/29 17:13:47 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/11 19:05:56 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,6 @@ void	sort_3(t_ps *ps)
 
 void	sort_simple(t_ps *ps)
 {
-	if (is_sorted(&ps->a))
-		return ;
 	if (ps->a.size == 2)
 	{
 		sa(ps);

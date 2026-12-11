@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:32:25 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/01 19:55:09 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/11 19:03:43 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	push_chunks_to_b(t_ps *ps)
 	int	i;
 
 	i = 1;
-	range = ft_sqrt(ps->a.size) + 2;
+	range = ft_sqrt(ps->a.size);
 	while (ps->a.size > 0)
 	{
 		steps = range;
