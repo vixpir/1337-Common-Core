@@ -6,26 +6,25 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:34:37 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/08 18:50:19 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/13 20:57:31 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-static char	*read_to_stash(int fd, char *stash)
+static char	*read_loop(int fd, char *stash, char *buf)
 {
-	char	*buf;
 	ssize_t	bytes;
 
-	buf = malloc((size_t)BUFFER_SIZE + 1);
-	if (!buf)
-		return (free(stash), NULL);
 	bytes = 1;
 	while (bytes > 0)
 	{
 		bytes = read(fd, buf, BUFFER_SIZE);
 		if (bytes == -1)
-			return (free(buf), free(stash), NULL);
+		{
+			free(stash);
+			return (NULL);
+		}
 		if (bytes == 0)
 			break ;
 		buf[bytes] = '\0';
@@ -33,53 +32,64 @@ static char	*read_to_stash(int fd, char *stash)
 		if (!stash || ft_strchr(stash, '\n'))
 			break ;
 	}
-	return (free(buf), stash);
+	return (stash);
+}
+
+static char	*read_to_stash(int fd, char *stash)
+{
+	char	*buf;
+
+	buf = malloc((size_t)BUFFER_SIZE + 1);
+	if (!buf)
+	{
+		free(stash);
+		return (NULL);
+	}
+	stash = read_loop(fd, stash, buf);
+	free(buf);
+	return (stash);
 }
 
 static char	*extract_line(char *stash)
 {
 	char	*line;
+	size_t	len;
 	size_t	i;
-	size_t	j;
 
-	i = 0;
-	while (stash[i] != '\0' && stash[i] != '\n')
-		i++;
-	if (stash[i] == '\n')
-		i++;
-	line = malloc(i + 1);
+	len = 0;
+	while (stash[len] != '\0' && stash[len] != '\n')
+		len++;
+	if (stash[len] == '\n')
+		len++;
+	line = malloc(len + 1);
 	if (!line)
 		return (NULL);
-	line[i] = '\0';
-	j = 0;
-	while (j < i)
+	i = 0;
+	while (i < len)
 	{
-		line[j] = stash[j];
-		j++;
+		line[i] = stash[i];
+		i++;
 	}
+	line[len] = '\0';
 	return (line);
 }
 
 static char	*trim_stash(char *stash)
 {
-	char	*str;
+	char	*rest;
 	size_t	i;
-	size_t	j;
 
 	i = 0;
 	while (stash[i] != '\0' && stash[i] != '\n')
 		i++;
 	if (!stash[i] || !stash[i + 1])
-		return (free(stash), NULL);
-	i++;
-	str = malloc(ft_strlen(stash + i) + 1);
-	if (!str)
-		return (free(stash), NULL);
-	j = 0;
-	while (stash[i])
-		str[j++] = stash[i++];
-	str[j] = '\0';
-	return (free(stash), str);
+	{
+		free(stash);
+		return (NULL);
+	}
+	rest = ft_strdup(stash + i + 1);
+	free(stash);
+	return (rest);
 }
 
 char	*get_next_line(int fd)
